@@ -27,6 +27,13 @@ overrides:
   # 7.30.1 or later.
   'undici@<7.30.1': 7.30.1
   # miniflare (via wrangler 4.170.0 too) pins ws 8.21.0 exactly, which has GHSA-37g9-w4hg-h9qr (CVE-2026-140009, high:
-  # memory exhaustion through unbounded automatic pong responses); 8.23.0 fixes it. Build time only (wrangler dev).
-  # Remove it once miniflare brings 8.23.0 or later.
-  'ws@<8.23.0': 8.23.0
+  # memory exhaustion through unbounded automatic pong responses); 8.23.0 fixed it, and 8.23.2 and 8.23.4 fix
+  # GHSA-25qv-j4h4-x525 and GHSA-w7p6-25gg-jppr (high, denial of service parsing frames).
+  # Build time only (wrangler dev). Remove it once miniflare brings 8.23.4 or later.
+  'ws@<8.23.4': 8.23.4
+  # svgo 4.1.0 (via astro) still asks for css-select ^6, whose domutils 3 and css-what 7 carry GHSA-67qx-9g9r-35qr,
+  # GHSA-42h4-gpjh-8xhf (high) and seven medium ones. css-select 7 moves to domutils ^4.0.2 and css-what ^8. Build time
+  # only (SVG optimisation of our own assets). Remove once svgo moves to css-select 7.
+  'css-select@<7.0.0': 7.0.0
+  'domutils@<4.1.0': 4.1.2
+  'css-what@<8.1.0': 8.1.0
